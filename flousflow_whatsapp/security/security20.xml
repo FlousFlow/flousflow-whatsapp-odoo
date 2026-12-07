@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="module_category_whatsapp_crm" model="ir.module.category">
+        <field name="name">WhatsApp CRM</field>
+        <field name="sequence">45</field>
+    </record>
+
+    
+<record id="privilege_whatsapp_crm" model="res.groups.privilege">
+        <field name="name">WhatsApp CRM</field>
+        <field name="sequence">45</field>
+        <field name="category_id" ref="module_category_whatsapp_crm" />
+    </record>
+
+    
+<record id="group_whatsapp_agent" model="res.groups">
+        <field name="name">Agent</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="privilege_whatsapp_crm" />
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('sales_team.group_sale_salesman'))]" />
+    </record>
+
+    
+<record id="group_whatsapp_supervisor" model="res.groups">
+        <field name="name">Supervisor</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="privilege_whatsapp_crm" />
+        <field name="implied_ids" eval="[(4, ref('group_whatsapp_agent'))]" />
+    </record>
+
+    
+<record id="group_whatsapp_admin" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="privilege_whatsapp_crm" />
+        <field name="implied_ids" eval="[(4, ref('group_whatsapp_supervisor'))]" />
+    </record>
+
+    
+<record id="group_whatsapp_executive" model="res.groups">
+        <field name="name">Executive Viewer</field>
+        <field name="sequence">40</field>
+        <field name="privilege_id" ref="privilege_whatsapp_crm" />
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]" />
+    </record>
+
+    
+    <data noupdate="1">
+        <record id="access_whatsapp_team_supervisor" model="ir.access">
+            <field name="name">WhatsApp Team Supervisor</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_team"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">r</field>
+        </record>
+        <record id="access_whatsapp_team_executive" model="ir.access">
+            <field name="name">WhatsApp Team Executive</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_team"/>
+            <field name="group_id" ref="group_whatsapp_executive"/>
+            <field name="operation">r</field>
+        </record>
+        <record id="access_whatsapp_number_supervisor" model="ir.access">
+            <field name="name">WhatsApp Number Supervisor</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_number"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">r</field>
+        </record>
+        <record id="access_whatsapp_number_executive" model="ir.access">
+            <field name="name">WhatsApp Number Executive</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_number"/>
+            <field name="group_id" ref="group_whatsapp_executive"/>
+            <field name="operation">r</field>
+        </record>
+        <record id="access_whatsapp_number_member_supervisor" model="ir.access">
+            <field name="name">WhatsApp Number User Rule Supervisor</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_number_member"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">r</field>
+        </record>
+        <record id="access_whatsapp_number_member_admin" model="ir.access">
+            <field name="name">WhatsApp Number User Rule Administrator</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_number_member"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_conversation_executive" model="ir.access">
+            <field name="name">WhatsApp Conversation Executive</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_conversation"/>
+            <field name="group_id" ref="group_whatsapp_executive"/>
+            <field name="operation">r</field>
+        </record>
+        <record id="access_whatsapp_audit_supervisor" model="ir.access">
+            <field name="name">WhatsApp Audit Supervisor</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_audit_event"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">r</field>
+        </record>
+        <record id="access_whatsapp_audit_admin" model="ir.access">
+            <field name="name">WhatsApp Audit Administrator</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_audit_event"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">cr</field>
+        </record>
+        <record id="access_whatsapp_message_supervisor" model="ir.access">
+            <field name="name">WhatsApp Message Supervisor</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_message"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">r</field>
+        </record>
+        <record id="access_whatsapp_message_executive" model="ir.access">
+            <field name="name">WhatsApp Message Executive</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_message"/>
+            <field name="group_id" ref="group_whatsapp_executive"/>
+            <field name="operation">r</field>
+        </record>
+        <record id="access_whatsapp_event_admin" model="ir.access">
+            <field name="name">WhatsApp Connector Event Administrator</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_connector_event"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">cru</field>
+        </record>
+        <record id="access_whatsapp_transfer_agent" model="ir.access">
+            <field name="name">WhatsApp Transfer Agent</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_transfer"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">cr</field>
+        </record>
+        <record id="access_whatsapp_transfer_supervisor" model="ir.access">
+            <field name="name">WhatsApp Transfer Supervisor</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_transfer"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">cru</field>
+        </record>
+        <record id="access_whatsapp_transfer_admin" model="ir.access">
+            <field name="name">WhatsApp Transfer Administrator</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_transfer"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">cru</field>
+        </record>
+        <record id="access_whatsapp_reply_agent" model="ir.access">
+            <field name="name">WhatsApp Canned Reply Agent</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_canned_reply"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">r</field>
+        </record>
+        <record id="access_whatsapp_reply_supervisor" model="ir.access">
+            <field name="name">WhatsApp Canned Reply Supervisor</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_canned_reply"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">cru</field>
+        </record>
+        <record id="access_whatsapp_reply_admin" model="ir.access">
+            <field name="name">WhatsApp Canned Reply Administrator</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_canned_reply"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_nonce_admin" model="ir.access">
+            <field name="name">WhatsApp Connector Nonce Administrator</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_connector_nonce"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">r</field>
+        </record>
+        <record id="access_whatsapp_cleanup_wizard_admin" model="ir.access">
+            <field name="name">WhatsApp Cleanup Wizard Administrator</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_cleanup_wizard"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_transfer_wizard_agent" model="ir.access">
+            <field name="name">WhatsApp Transfer Wizard Agent</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_transfer_wizard"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_takeover_wizard_supervisor" model="ir.access">
+            <field name="name">WhatsApp Takeover Wizard Supervisor</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_takeover_wizard"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_handover_wizard_supervisor" model="ir.access">
+            <field name="name">WhatsApp Handover Wizard Supervisor</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_handover_wizard"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_lead_wizard_agent" model="ir.access">
+            <field name="name">WhatsApp Lead Wizard Agent</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_lead_wizard"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_sale_doc_wizard_agent" model="ir.access">
+            <field name="name">WhatsApp Sale Document Wizard Agent</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_sale_document_wizard"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_sale_doc_wizard_supervisor" model="ir.access">
+            <field name="name">WhatsApp Sale Document Wizard Supervisor</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_sale_document_wizard"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_sale_doc_wizard_admin" model="ir.access">
+            <field name="name">WhatsApp Sale Document Wizard Administrator</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_sale_document_wizard"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_sale_send_wizard_agent" model="ir.access">
+            <field name="name">WhatsApp Sale Order Send Wizard Agent</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_sale_order_send_wizard"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_sale_send_wizard_supervisor" model="ir.access">
+            <field name="name">WhatsApp Sale Order Send Wizard Supervisor</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_sale_order_send_wizard"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_sale_send_wizard_admin" model="ir.access">
+            <field name="name">WhatsApp Sale Order Send Wizard Administrator</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_sale_order_send_wizard"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_statement_doc_wizard_agent" model="ir.access">
+            <field name="name">WhatsApp Statement Document Wizard Agent</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_statement_document_wizard"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_statement_doc_wizard_supervisor" model="ir.access">
+            <field name="name">WhatsApp Statement Document Wizard Supervisor</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_statement_document_wizard"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_statement_doc_wizard_admin" model="ir.access">
+            <field name="name">WhatsApp Statement Document Wizard Administrator</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_statement_document_wizard"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_partner_statement_wizard_agent" model="ir.access">
+            <field name="name">Partner Statement Wizard Agent</field>
+            <field name="model_id" ref="model_flousflow_partner_statement_wizard"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_partner_statement_wizard_supervisor" model="ir.access">
+            <field name="name">Partner Statement Wizard Supervisor</field>
+            <field name="model_id" ref="model_flousflow_partner_statement_wizard"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_partner_statement_wizard_admin" model="ir.access">
+            <field name="name">Partner Statement Wizard Administrator</field>
+            <field name="model_id" ref="model_flousflow_partner_statement_wizard"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">crud</field>
+        </record>
+        <record id="access_whatsapp_partner_statement_line_agent" model="ir.access">
+            <field name="name">Partner Statement Line Agent</field>
+            <field name="model_id" ref="model_flousflow_partner_statement_line"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">r</field>
+        </record>
+        <record id="access_whatsapp_partner_statement_line_supervisor" model="ir.access">
+            <field name="name">Partner Statement Line Supervisor</field>
+            <field name="model_id" ref="model_flousflow_partner_statement_line"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">r</field>
+        </record>
+        <record id="access_whatsapp_partner_statement_line_admin" model="ir.access">
+            <field name="name">Partner Statement Line Administrator</field>
+            <field name="model_id" ref="model_flousflow_partner_statement_line"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">r</field>
+        </record>
+        <record id="rule_whatsapp_team_company" model="ir.access">
+            <field name="name">WhatsApp Team: multi-company</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_team"/>
+            <field name="operation">crud</field>
+            <field name="domain">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_whatsapp_team_agent_0" model="ir.access">
+            <field name="name">WhatsApp Team: assigned agents</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_team"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">r</field>
+            <field name="domain">['|', ('member_ids', 'in', [user.id]), ('supervisor_ids', 'in', [user.id])]</field>
+        </record>
+        <record id="rule_whatsapp_team_admin_0" model="ir.access">
+            <field name="name">WhatsApp Team: administrator access</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_team"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">crud</field>
+            <field name="domain">[(1, '=', 1)]</field>
+        </record>
+        <record id="rule_whatsapp_number_company" model="ir.access">
+            <field name="name">WhatsApp Number: multi-company</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_number"/>
+            <field name="operation">crud</field>
+            <field name="domain">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_whatsapp_number_agent_0" model="ir.access">
+            <field name="name">WhatsApp Number: allowed agents</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_number"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">r</field>
+            <field name="domain">[ ('denied_user_ids', 'not in', [user.id]), '|', ('allowed_user_ids', 'in', [user.id]), '|', ('primary_team_id.member_ids', 'in', [user.id]), '|', ('primary_team_id.supervisor_ids', 'in', [user.id]), '|', ('allowed_team_ids.member_ids', 'in', [user.id]), ('allowed_team_ids.supervisor_ids', 'in', [user.id]) ]</field>
+        </record>
+        <record id="rule_whatsapp_number_admin_0" model="ir.access">
+            <field name="name">WhatsApp Number: administrator access</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_number"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">crud</field>
+            <field name="domain">[(1, '=', 1)]</field>
+        </record>
+        <record id="rule_whatsapp_number_member_company" model="ir.access">
+            <field name="name">WhatsApp Number User Rule: multi-company</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_number_member"/>
+            <field name="operation">crud</field>
+            <field name="domain">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_whatsapp_conversation_company" model="ir.access">
+            <field name="name">WhatsApp Conversation: multi-company</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_conversation"/>
+            <field name="operation">crud</field>
+            <field name="domain">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_whatsapp_conversation_agent_read_0" model="ir.access">
+            <field name="name">WhatsApp Conversation: authorized number read</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_conversation"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">ru</field>
+            <field name="domain">[ ('number_id.denied_user_ids', 'not in', [user.id]), '|', ('number_id.allowed_user_ids', 'in', [user.id]), '|', ('number_id.primary_team_id.member_ids', 'in', [user.id]), '|', ('number_id.primary_team_id.supervisor_ids', 'in', [user.id]), '|', ('number_id.allowed_team_ids.member_ids', 'in', [user.id]), ('number_id.allowed_team_ids.supervisor_ids', 'in', [user.id]) ]</field>
+        </record>
+        <record id="rule_whatsapp_conversation_agent_write_0" model="ir.access">
+            <field name="name">WhatsApp Conversation: assigned agent write</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_conversation"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">ru</field>
+            <field name="domain">[('assigned_user_id', '=', user.id)]</field>
+        </record>
+        <record id="rule_whatsapp_conversation_supervisor_0" model="ir.access">
+            <field name="name">WhatsApp Conversation: supervisor team access</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_conversation"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">cru</field>
+            <field name="domain">['|', ('team_id.supervisor_ids', 'in', [user.id]), ('number_id.manager_user_id', '=', user.id)]</field>
+        </record>
+        <record id="rule_whatsapp_conversation_admin_0" model="ir.access">
+            <field name="name">WhatsApp Conversation: administrator access</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_conversation"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">crud</field>
+            <field name="domain">[(1, '=', 1)]</field>
+        </record>
+        <record id="rule_whatsapp_lock_company" model="ir.access">
+            <field name="name">WhatsApp Lock: multi-company</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_conversation_lock"/>
+            <field name="operation">crud</field>
+            <field name="domain">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_whatsapp_lock_agent_read_0" model="ir.access">
+            <field name="name">WhatsApp Lock: authorized number read</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_conversation_lock"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">cru</field>
+            <field name="domain">[ ('number_id.denied_user_ids', 'not in', [user.id]), '|', ('number_id.allowed_user_ids', 'in', [user.id]), '|', ('number_id.primary_team_id.member_ids', 'in', [user.id]), '|', ('number_id.primary_team_id.supervisor_ids', 'in', [user.id]), '|', ('number_id.allowed_team_ids.member_ids', 'in', [user.id]), ('number_id.allowed_team_ids.supervisor_ids', 'in', [user.id]) ]</field>
+        </record>
+        <record id="rule_whatsapp_lock_owner_0" model="ir.access">
+            <field name="name">WhatsApp Lock: owner manage</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_conversation_lock"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">cru</field>
+            <field name="domain">[('owner_user_id', '=', user.id)]</field>
+        </record>
+        <record id="rule_whatsapp_lock_supervisor_0" model="ir.access">
+            <field name="name">WhatsApp Lock: supervisor access</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_conversation_lock"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">cru</field>
+            <field name="domain">['|', ('conversation_id.team_id.supervisor_ids', 'in', [user.id]), ('number_id.manager_user_id', '=', user.id)]</field>
+        </record>
+        <record id="rule_whatsapp_lock_admin_0" model="ir.access">
+            <field name="name">WhatsApp Lock: administrator access</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_conversation_lock"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">crud</field>
+            <field name="domain">[(1, '=', 1)]</field>
+        </record>
+        <record id="rule_whatsapp_audit_company" model="ir.access">
+            <field name="name">WhatsApp Audit: multi-company</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_audit_event"/>
+            <field name="operation">crud</field>
+            <field name="domain">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_whatsapp_presence_company" model="ir.access">
+            <field name="name">WhatsApp Presence: multi-company</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_presence_interval"/>
+            <field name="operation">crud</field>
+            <field name="domain">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_whatsapp_presence_agent_0" model="ir.access">
+            <field name="name">WhatsApp Presence: own intervals</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_presence_interval"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">r</field>
+            <field name="domain">[('user_id', '=', user.id)]</field>
+        </record>
+        <record id="rule_whatsapp_presence_supervisor_0" model="ir.access">
+            <field name="name">WhatsApp Presence: supervisor company access</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_presence_interval"/>
+            <field name="group_id" ref="group_whatsapp_supervisor"/>
+            <field name="operation">r</field>
+            <field name="domain">[(1, '=', 1)]</field>
+        </record>
+        <record id="rule_whatsapp_presence_admin_0" model="ir.access">
+            <field name="name">WhatsApp Presence: administrator access</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_presence_interval"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">cru</field>
+            <field name="domain">[(1, '=', 1)]</field>
+        </record>
+        <record id="rule_whatsapp_presence_executive_0" model="ir.access">
+            <field name="name">WhatsApp Presence: executive read access</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_presence_interval"/>
+            <field name="group_id" ref="group_whatsapp_executive"/>
+            <field name="operation">r</field>
+            <field name="domain">[(1, '=', 1)]</field>
+        </record>
+        <record id="rule_whatsapp_message_company" model="ir.access">
+            <field name="name">WhatsApp Message: multi-company</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_message"/>
+            <field name="operation">crud</field>
+            <field name="domain">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_whatsapp_message_agent_0" model="ir.access">
+            <field name="name">WhatsApp Message: authorized number</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_message"/>
+            <field name="group_id" ref="group_whatsapp_agent"/>
+            <field name="operation">r</field>
+            <field name="domain">[ ('number_id.denied_user_ids', 'not in', [user.id]), '|', ('number_id.allowed_user_ids', 'in', [user.id]), '|', ('number_id.primary_team_id.member_ids', 'in', [user.id]), '|', ('number_id.primary_team_id.supervisor_ids', 'in', [user.id]), '|', ('number_id.allowed_team_ids.member_ids', 'in', [user.id]), ('number_id.allowed_team_ids.supervisor_ids', 'in', [user.id]) ]</field>
+        </record>
+        <record id="rule_whatsapp_message_admin_0" model="ir.access">
+            <field name="name">WhatsApp Message: administrator access</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_message"/>
+            <field name="group_id" ref="group_whatsapp_admin"/>
+            <field name="operation">cru</field>
+            <field name="domain">[(1, '=', 1)]</field>
+        </record>
+        <record id="rule_whatsapp_event_company" model="ir.access">
+            <field name="name">WhatsApp Connector Event: multi-company</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_connector_event"/>
+            <field name="operation">crud</field>
+            <field name="domain">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_whatsapp_transfer_company" model="ir.access">
+            <field name="name">WhatsApp Transfer: multi-company</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_transfer"/>
+            <field name="operation">crud</field>
+            <field name="domain">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_whatsapp_reply_company" model="ir.access">
+            <field name="name">WhatsApp Canned Reply: multi-company</field>
+            <field name="model_id" ref="model_flousflow_whatsapp_canned_reply"/>
+            <field name="operation">crud</field>
+            <field name="domain">[('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

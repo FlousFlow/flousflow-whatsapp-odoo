@@ -97,7 +97,7 @@ class FlousflowWhatsappConnectorEvent(models.Model):
             )
             attachment = self.env["ir.attachment"].sudo().create({
                 "name": payload.get("filename") or "WhatsApp attachment",
-                "datas": base64.b64encode(raw),
+                "raw": raw,
                 "mimetype": payload.get("mimetype") or "application/octet-stream",
                 "res_model": "flousflow.whatsapp.message",
             })

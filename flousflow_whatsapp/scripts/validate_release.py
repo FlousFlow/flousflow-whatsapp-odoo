@@ -33,8 +33,8 @@ if not manifest.get("installable") or not manifest.get("application"):
     fail("manifest must be installable and application=True")
 if manifest.get("license") not in {"LGPL-3", "OPL-1", "OEEL-1"}:
     fail("manifest license is missing or unsupported")
-if not str(manifest.get("version", "")).startswith("19.0."):
-    fail("manifest version must target Odoo 19")
+if not str(manifest.get("version", "")).startswith("20.0."):
+    fail("manifest version must target Odoo 20")
 
 for path in ROOT.rglob("*"):
     if any(part in FORBIDDEN_PARTS for part in path.parts):

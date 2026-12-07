@@ -17,7 +17,7 @@ class FlousflowWhatsappConnectorController(http.Controller):
 
     def _signed_payload(self):
         raw_body = request.httprequest.get_data(cache=True)
-        raw_limit = request.env["ir.config_parameter"].sudo().get_param(
+        raw_limit = request.env["ir.config_parameter"].sudo().get_str(
             "flousflow_whatsapp.connector_max_body_bytes", str(15 * 1024 * 1024)
         )
         try:
@@ -219,6 +219,7 @@ class FlousflowWhatsappConnectorController(http.Controller):
                 raise ConnectorRequestError(404, "unknown_attachment", "Attachment was not found for this session.")
             attachment = message.attachment_id
             raw = attachment.raw or b""
+            raw = getattr(raw, "content", raw)
             max_bytes = min(number.attachment_limit_mb, 10) * 1024 * 1024
             if len(raw) > max_bytes:
                 raise ConnectorRequestError(413, "attachment_too_large", "Attachment exceeds the session limit.")

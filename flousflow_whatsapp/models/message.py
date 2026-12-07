@@ -145,7 +145,7 @@ class FlousflowWhatsappMessage(models.Model):
             attachment = self.env["ir.attachment"].sudo().create(
                 {
                     "name": filename or "WhatsApp attachment",
-                    "datas": base64.b64encode(raw),
+                    "raw": raw,
                     "mimetype": mimetype,
                     "res_model": self._name,
                 }
@@ -300,7 +300,7 @@ class FlousflowWhatsappMessage(models.Model):
         and schedules a retry so they are not silently lost.
         """
         now = now or fields.Datetime.now()
-        raw = self.env["ir.config_parameter"].sudo().get_param(
+        raw = self.env["ir.config_parameter"].sudo().get_str(
             "flousflow_whatsapp.outbound_stale_minutes", "15"
         )
         try:

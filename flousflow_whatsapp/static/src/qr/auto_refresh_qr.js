@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, onMounted, onWillUnmount, useState } from "@odoo/owl";
+import { Component, onMounted, onWillUnmount, proxy, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { imageUrl } from "@web/core/utils/urls";
@@ -10,13 +10,13 @@ const REFRESH_INTERVAL_MS = 5000;
 
 export class WhatsappAutoRefreshQr extends Component {
     static template = "flousflow_whatsapp.WhatsappAutoRefreshQr";
-    static props = { ...standardFieldProps };
+    props = useProps({ ...standardFieldProps });
 
     setup() {
         this.orm = useService("orm");
         this.timer = null;
         this.refreshing = false;
-        this.state = useState({
+        this.state = proxy({
             connectorState: this.props.record.data.state,
             hasQr: Boolean(this.props.record.data[this.props.name]),
             cacheKey: this.props.record.data.write_date || Date.now(),

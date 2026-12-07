@@ -1,6 +1,6 @@
 # Flous Flow WhatsApp
 
-A self-contained **Odoo 19 Community** suite: a presence-aware shared WhatsApp
+A self-contained **Odoo 20 Community** suite: a presence-aware shared WhatsApp
 inbox with CRM, Sales and Accounting bridges, all in **one module**.
 
 Formerly three modules (`flousflow_whatsapp_crm`, `flousflow_whatsapp_sale`,
@@ -122,9 +122,9 @@ this Odoo module. To avoid number bans and service interruptions the connector
   timestamp window, and one-time nonces stored in the database.
 - Media is validated by magic bytes (WebM/MP4 container inspection), not just
   the declared MIME type. Video is blocked.
-- Record rules enforce multi-company isolation and per-number team access;
+- Access domains enforce multi-company isolation and per-number team access;
   audit events are immutable.
-- Odoo 19 privileges: `Agent`, `Supervisor`, `Administrator`, `Executive`.
+- Odoo 20 privileges: `Agent`, `Supervisor`, `Administrator`, `Executive`.
 
 ## Important WhatsApp Notice
 

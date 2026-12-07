@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, onWillStart, onWillUnmount, useRef, useState } from "@odoo/owl";
+import { Component, onWillStart, onWillUnmount, proxy } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { _t } from "@web/core/l10n/translation";
@@ -26,15 +26,13 @@ const EMOJIS = [
 
 export class WhatsappInbox extends Component {
     static template = "flousflow_whatsapp.WhatsappInbox";
-    static props = { action: { type: Object, optional: true }, "*": true };
 
     setup() {
         this.inbox = useService("flousflowWhatsappInbox");
         this.notification = useService("notification");
         this.action = useService("action");
         this.busService = useService("bus_service");
-        this.fileInput = useRef("fileInput");
-        this.state = useState({
+        this.state = proxy({
             loading: true,
             conversations: [],
             selected: null,
@@ -83,7 +81,7 @@ export class WhatsappInbox extends Component {
     }
 
     get filteredConversations() {
-        let items = this.state.conversations;
+        let items = this.state.conversations || [];
         if (this.state.numberFilter !== "all") {
             items = items.filter((item) => Number(item.number_id?.[0]) === this.state.numberFilter);
         }
