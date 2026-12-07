@@ -1,6 +1,6 @@
 {
     "name": "WhatsApp Shared Inbox",
-    "version": "20.0.0.0.0",
+    "version": "20.0.1.0.0",
     "category": "Sales/CRM",
     "summary": "Presence-aware shared WhatsApp inbox with CRM, Sales and Accounting bridges",
     "description": """
